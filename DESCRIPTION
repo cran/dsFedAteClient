@@ -1,0 +1,39 @@
+Package: dsFedAteClient
+Title: Federated Average Treatment Effect Estimation Across Studies
+Version: 0.1.0
+Authors@R: 
+  c(person(given = "Francisco",
+           family = "Andrade",
+           role = c("aut", "cre"),
+           email = "francisco.de-lima-andrade@inria.fr"),
+    person(given = "Rémi",
+           family = "Khellaf",
+           role = "aut"),
+    person(given = "Julie",
+           family = "Josse",
+           role = "aut"))
+Description: Client-side 'DataSHIELD' package that orchestrates the federated
+    estimation of the average treatment effect (ATE) across multiple independent
+    randomised controlled trials (RCTs), each held on a separate data server.
+    Implements in a federated way the g-formula estimator from Khellaf, Bellet
+    and Josse (2025) "Federated Causal Inference: Multi-Study ATE Estimation
+    beyond Meta-Analysis" <doi:10.48550/arXiv.2410.16870>, including variance estimation and optional adjustment for study-specific
+    intercept shifts.
+License: AGPL (>= 3)
+URL: https://github.com/FranciscoAndrade90/dsFedAteClient
+BugReports: https://github.com/FranciscoAndrade90/dsFedAteClient/issues
+Encoding: UTF-8
+Imports: cli, DSI, dsBaseClient, methods
+Suggests: devtools, dsFedAte, DSLite, knitr, MASS, rmarkdown, testthat
+        (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
+NeedsCompilation: no
+Packaged: 2026-10-28 10:11:05 UTC; francisco
+Author: Francisco Andrade [aut, cre],
+  Rémi Khellaf [aut],
+  Julie Josse [aut]
+Maintainer: Francisco Andrade <francisco.de-lima-andrade@inria.fr>
+Repository: CRAN
+Date/Publication: 2026-11-13 23:30:02 UTC
