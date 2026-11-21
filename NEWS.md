@@ -1,3 +1,9 @@
+# dsFedAteClient 0.1.1
+
+* Reduced vignette runtime to fix CRAN check timeout on macOS x86_64
+  (reduced K from 5 to 3, d from 10 to 6, and eliminated a redundant
+  server rebuild in Example 2).
+
 # dsFedAteClient 0.1.0
 
 Initial CRAN release.

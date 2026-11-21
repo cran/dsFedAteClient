@@ -38,14 +38,14 @@ datashield_env <- new.env(parent = emptyenv())
 options(datashield.env = datashield_env)
 
 ## ----eval = TRUE--------------------------------------------------------------
-K           <- 5
-d           <- 10
+K           <- 3
+d           <- 6
 sigma_noise <- 1.0
 alpha_0     <- -2
 alpha_1     <- -1.85
 
-beta_1 <- seq(-1.75, 0.5,  by = 0.25)
-beta_0 <- seq(-1.8,  0.0,  by = 0.2)
+beta_1 <- seq(-1.75, 0.5, length.out = d)
+beta_0 <- seq(-1.8,  0.0, length.out = d)
 
 I_d <- diag(d)
 J   <- matrix(1, nrow = d, ncol = d)
@@ -54,7 +54,7 @@ J   <- matrix(1, nrow = d, ncol = d)
 set.seed(123)
 
 n_per_study <- 20 * d
-p_treatment <- c(0.65, 0.65, 0.65, 0.35, 0.35)
+p_treatment <- c(0.65, 0.65, 0.35)
 
 mu_X    <- c(rep(1, d %/% 2), rep(-1, d %/% 2))
 Sigma_X <- 0.5 * I_d + 0.5 * J
@@ -136,7 +136,7 @@ isTRUE(all.equal(pooled_ate, federated_ate$ate))
 DSI::datashield.logout(conns)
 
 ## ----eval = TRUE--------------------------------------------------------------
-p_treatment_2 <- c(0.9, 0.9, 0.9, 0.1, 0.1)
+p_treatment_2 <- c(0.9, 0.9, 0.1)
 
 data_list_2 <- vector("list", K)
 for (k in seq_len(K)) {
@@ -187,15 +187,6 @@ ds.EstimateAte(
 ## ----eval = TRUE--------------------------------------------------------------
 options(datashield.privacyControlLevel = "banana", nfilter.glm = 1.0)
 
-for (k in seq_len(K)) {
-  srv <- DSLite::newDSLiteServer(tables = list(study_data = data_list_2[[k]]))
-  srv$config(DSLite::defaultDSConfiguration(include = c("dsBase", "dsFedAte")))
-  srv$aggregateMethod("localAteDS", "localAteDS")
-  assign(paste0("dslite.server2_", k), srv, envir = datashield_env)
-}
-conns_2 <- DSI::datashield.login(logins = builder2$build(), assign = FALSE)
-DSI::datashield.assign.table(conns = conns_2, table = "study_data", symbol = "base")
-
 ## ----eval = TRUE--------------------------------------------------------------
 federated_ate_2 <- ds.EstimateAte(
   datasources     = conns_2,
@@ -218,24 +209,20 @@ DSI::datashield.logout(conns_2)
 ## ----eval = TRUE--------------------------------------------------------------
 set.seed(123)
 
-n_list          <- c(600, 120, 120, 120, 120)
-p_treatment_het <- c(0.65, 0.65, 0.65, 0.35, 0.35)
+n_list          <- c(600, 120, 120)
+p_treatment_het <- c(0.65, 0.65, 0.35)
 
 mu_list <- list(
   c(rep( 1.0, d / 2), rep(-1.0, d / 2)),
   c(rep(-1.0, d / 2), rep( 1.0, d / 2)),
-  rep(0, d),
-  c(rep( 0.5, d / 2), rep(-1.0, d / 2)),
-  c(rep( 1.2, d / 2), rep( 0.8, d / 2))
+  rep(0, d)
 )
 
 Sigma_1    <- 0.5 * I_d + 0.5 * J
 Sigma_list <- list(
   Sigma_1,
   20 * Sigma_1 + 0.5 * I_d - 0.5 * J,
-  0.02 * Sigma_1 + 0.7  * I_d,
-  1.0  * Sigma_1 + 0.5  * I_d - 0.15 * J,
-  1.5  * Sigma_1 + 0.5  * I_d - 0.15 * J
+  0.02 * Sigma_1 + 0.7  * I_d
 )
 
 tau_k_vec    <- sapply(mu_list, function(mu_k) (alpha_1 - alpha_0) + sum(mu_k * (beta_1 - beta_0)))
@@ -311,9 +298,9 @@ DSI::datashield.logout(conns_het)
 ## ----eval = TRUE--------------------------------------------------------------
 set.seed(123)
 
-n_list        <- c(600, 300, 300, 300, 300)
-h_k           <- c(1, 2, -1, 30, 2)
-p_treatment_3 <- c(0.65, 0.65, 0.65, 0.35, 0.35)
+n_list        <- c(600, 300, 300)
+h_k           <- c(1, -1, 30)
+p_treatment_3 <- c(0.65, 0.65, 0.35)
 sigma_0       <- 0.5
 sigma_1       <- 3.0
 

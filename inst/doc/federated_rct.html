@@ -456,21 +456,21 @@ run a dedicated institutional server.</p>
 <code>sigma_noise</code> is the common noise standard deviation used in
 Examples 1–3; Example 4 uses arm-specific values defined in its own data
 section.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>K           <span class="ot">&lt;-</span> <span class="dv">5</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>d           <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>K           <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>d           <span class="ot">&lt;-</span> <span class="dv">6</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>sigma_noise <span class="ot">&lt;-</span> <span class="fl">1.0</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>alpha_0     <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">2</span></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>alpha_1     <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">1.85</span></span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.75</span>, <span class="fl">0.5</span>,  <span class="at">by =</span> <span class="fl">0.25</span>)</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.8</span>,  <span class="fl">0.0</span>,  <span class="at">by =</span> <span class="fl">0.2</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.75</span>, <span class="fl">0.5</span>, <span class="at">length.out =</span> d)</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.8</span>,  <span class="fl">0.0</span>, <span class="at">length.out =</span> d)</span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>I_d <span class="ot">&lt;-</span> <span class="fu">diag</span>(d)</span>
 <span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>J   <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span>, <span class="at">nrow =</span> d, <span class="at">ncol =</span> d)</span></code></pre></div>
 </div>
 <div id="example-1-homogeneous-sites" class="section level2">
 <h2>Example 1 — Homogeneous sites</h2>
-<p>Five sites, balanced sample sizes, same covariate distribution
+<p>Three sites, balanced sample sizes, same covariate distribution
 everywhere. The federated estimator matches the centralised one
 exactly.</p>
 <div id="data" class="section level3">
@@ -478,7 +478,7 @@ exactly.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>n_per_study <span class="ot">&lt;-</span> <span class="dv">20</span> <span class="sc">*</span> d</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>p_treatment <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>, <span class="fl">0.35</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>p_treatment <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>)</span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a></span>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>mu_X    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, d <span class="sc">%/%</span> <span class="dv">2</span>), <span class="fu">rep</span>(<span class="sc">-</span><span class="dv">1</span>, d <span class="sc">%/%</span> <span class="dv">2</span>))</span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>Sigma_X <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> I_d <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> J</span>
@@ -529,32 +529,20 @@ exactly.</p>
 <span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
 <span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
 <span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a></span>
-<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a>builder <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb6-44"><a href="#cb6-44" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb6-45"><a href="#cb6-45" tabindex="-1"></a>  builder<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb6-46"><a href="#cb6-46" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb6-47"><a href="#cb6-47" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k),</span>
-<span id="cb6-48"><a href="#cb6-48" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb6-49"><a href="#cb6-49" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb6-50"><a href="#cb6-50" tabindex="-1"></a>  )</span>
-<span id="cb6-51"><a href="#cb6-51" tabindex="-1"></a>}</span>
-<span id="cb6-52"><a href="#cb6-52" tabindex="-1"></a>conns <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-53"><a href="#cb6-53" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb6-54"><a href="#cb6-54" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb6-55"><a href="#cb6-55" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a>builder <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a>  builder<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k),</span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a>  )</span>
+<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a>}</span>
+<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a>conns <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="estimate" class="section level3">
 <h3>Estimate</h3>
@@ -574,7 +562,7 @@ exactly.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;ATE: %.4f  SE: %.4f  95%% CI: [%.4f, %.4f]  True ATE: %.4f</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>            federated_ate<span class="sc">$</span>ate, <span class="fu">sqrt</span>(federated_ate<span class="sc">$</span>variance),</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>            federated_ate<span class="sc">$</span>ci_lower, federated_ate<span class="sc">$</span>ci_upper, true_ATE))</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; ATE: -1.1694  SE: 0.0886  95% CI: [-1.3431, -0.9958]  True ATE: -1.1000</span></span></code></pre></div>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; ATE: -0.4171  SE: 0.1269  95% CI: [-0.6658, -0.1683]  True ATE: -0.6600</span></span></code></pre></div>
 <p>The federated ATE equals the centralised estimator to machine
 precision:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>pooled_treated <span class="ot">&lt;-</span> pooled_data[pooled_data<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>, ]</span>
@@ -596,10 +584,10 @@ precision:</p>
 <h2>Example 2 — Disclosure thresholds</h2>
 <p>Same model, but extreme treatment probabilities (0.9 / 0.1) produce
 very small arm sizes at some sites. With <span class="math inline">\(n_k
-= 200\)</span> and <span class="math inline">\(p = 0.1\)</span>, the
-expected minority arm has only 20 observations. The default
+= 120\)</span> and <span class="math inline">\(p = 0.1\)</span>, the
+expected minority arm has only 12 observations. The default
 <code>nfilter.glm = 0.33</code> blocks estimation because the GLM has
-<span class="math inline">\(d + 1 = 11\)</span> parameters and <span class="math inline">\(11/20 = 0.55 &gt; 0.33\)</span>.</p>
+<span class="math inline">\(d + 1 = 7\)</span> parameters and <span class="math inline">\(7/12 = 0.58 &gt; 0.33\)</span>.</p>
 <p>DataSHIELD enforces two distinct mechanisms: the <em>privacy control
 level</em> (<code>&quot;banana&quot;</code>, <code>&quot;permissive&quot;</code>, etc.)
 gates which functions may be called at all, while <code>nfilter.*</code>
@@ -610,7 +598,7 @@ the binding constraint. Raising <code>nfilter.glm</code> alone — while
 keeping <code>&quot;banana&quot;</code> — is sufficient to unblock estimation.</p>
 <div id="data-1" class="section level3">
 <h3>Data</h3>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>p_treatment_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>)</span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>p_treatment_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.1</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>data_list_2 <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">&quot;list&quot;</span>, K)</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
@@ -652,32 +640,20 @@ keeping <code>&quot;banana&quot;</code> — is sufficient to unblock estimation.
 <span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
 <span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
 <span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a></span>
-<span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a>builder2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a>  builder2<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k),</span>
-<span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a>  )</span>
-<span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a>}</span>
-<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a>conns_2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder2<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_2, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a></span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>builder2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>  builder2<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k),</span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>  )</span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>}</span>
+<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a>conns_2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder2<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_2, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">ds.EstimateAte</span>(</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">datasources     =</span> conns_2,</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">base_name       =</span> <span class="st">&quot;base&quot;</span>,</span>
@@ -692,78 +668,36 @@ keeping <code>&quot;banana&quot;</code> — is sufficient to unblock estimation.
 <span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt; Any values of 1 in the following tables denote potential disclosure risks</span></span>
 <span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt; please use the argument &lt;datasources&gt; to include only valid studies.</span></span>
 <span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; Errors by study are as follows:</span></span>
-<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; 0000000000000000000000000000000000000000000000000000000</span></span>
-<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 00011</span></span>
-<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a><span class="co">#&gt; No errorsNo errorsNo errorsSTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCESTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCE</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; 000000000000000000000</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 001</span></span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a><span class="co">#&gt; No errorsNo errorsSTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCE</span></span>
 <span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a><span class="co">#&gt; MODEL FITTING TERMINATED AT FIRST ITERATION:</span></span>
 <span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a><span class="co">#&gt; Any values of 1 in the following tables denote potential disclosure risks</span></span>
 <span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a><span class="co">#&gt; please use the argument &lt;datasources&gt; to include only valid studies.</span></span>
 <span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a><span class="co">#&gt; Errors by study are as follows:</span></span>
-<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a><span class="co">#&gt; 0000000000000000000000000000000000000000000000000000000</span></span>
-<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a><span class="co">#&gt; 00000</span></span>
-<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a><span class="co">#&gt; 11100</span></span>
-<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a><span class="co">#&gt; STUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCESTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCESTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCENo errorsNo errors</span></span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a><span class="co">#&gt; 000000000000000000000</span></span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a><span class="co">#&gt; 000</span></span>
+<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a><span class="co">#&gt; 110</span></span>
+<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a><span class="co">#&gt; STUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCESTUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCENo errors</span></span>
 <span id="cb13-33"><a href="#cb13-33" tabindex="-1"></a><span class="co">#&gt; Error in `.check_glm_validity()`:</span></span>
-<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a><span class="co">#&gt; ✖ DataSHIELD blocked the GLM in 5 study/studies: study4, study5, study1,</span></span>
-<span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a><span class="co">#&gt;   study2, study3.</span></span>
-<span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a><span class="co">#&gt; ℹ At least one treatment subset in those studies has too few observations</span></span>
-<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a><span class="co">#&gt;   relative to the 11 model parameters.</span></span>
-<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a><span class="co">#&gt; ℹ DataSHIELD&#39;s nfilter.glm threshold requires each arm to have at least</span></span>
-<span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a><span class="co">#&gt;   n_params / nfilter.glm observations (default: 11 / 0.33 = 34).</span></span>
-<span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a><span class="co">#&gt; → Consider reducing the number of covariates, or exclude the affected studies</span></span>
-<span id="cb13-41"><a href="#cb13-41" tabindex="-1"></a><span class="co">#&gt;   via the `datasources` argument.</span></span></code></pre></div>
+<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a><span class="co">#&gt; ✖ DataSHIELD blocked the GLM in 3 study/studies: study3, study1, study2.</span></span>
+<span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a><span class="co">#&gt; ℹ At least one treatment subset in those studies has too few observations</span></span>
+<span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a><span class="co">#&gt;   relative to the 7 model parameters.</span></span>
+<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a><span class="co">#&gt; ℹ DataSHIELD&#39;s nfilter.glm threshold requires each arm to have at least</span></span>
+<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a><span class="co">#&gt;   n_params / nfilter.glm observations (default: 7 / 0.33 = 22).</span></span>
+<span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a><span class="co">#&gt; → Consider reducing the number of covariates, or exclude the affected studies</span></span>
+<span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a><span class="co">#&gt;   via the `datasources` argument.</span></span></code></pre></div>
 </div>
 <div id="raised-glm-threshold-succeeds" class="section level3">
 <h3>Raised GLM threshold — succeeds</h3>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">datashield.privacyControlLevel =</span> <span class="st">&quot;banana&quot;</span>, <span class="at">nfilter.glm =</span> <span class="fl">1.0</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  srv <span class="ot">&lt;-</span> DSLite<span class="sc">::</span><span class="fu">newDSLiteServer</span>(<span class="at">tables =</span> <span class="fu">list</span>(<span class="at">study_data =</span> data_list_2[[k]]))</span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">config</span>(DSLite<span class="sc">::</span><span class="fu">defaultDSConfiguration</span>(<span class="at">include =</span> <span class="fu">c</span>(<span class="st">&quot;dsBase&quot;</span>, <span class="st">&quot;dsFedAte&quot;</span>)))</span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>}</span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-24"><a href="#cb14-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-25"><a href="#cb14-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb14-26"><a href="#cb14-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-27"><a href="#cb14-27" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-28"><a href="#cb14-28" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-30"><a href="#cb14-30" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-31"><a href="#cb14-31" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb14-32"><a href="#cb14-32" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-33"><a href="#cb14-33" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-34"><a href="#cb14-34" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb14-35"><a href="#cb14-35" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-36"><a href="#cb14-36" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb14-37"><a href="#cb14-37" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb14-38"><a href="#cb14-38" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb14-39"><a href="#cb14-39" tabindex="-1"></a>conns_2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder2<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb14-40"><a href="#cb14-40" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb14-41"><a href="#cb14-41" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb14-42"><a href="#cb14-42" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_2, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">datashield.privacyControlLevel =</span> <span class="st">&quot;banana&quot;</span>, <span class="at">nfilter.glm =</span> <span class="fl">1.0</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>federated_ate_2 <span class="ot">&lt;-</span> <span class="fu">ds.EstimateAte</span>(</span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="at">datasources     =</span> conns_2,</span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">base_name       =</span> <span class="st">&quot;base&quot;</span>,</span>
@@ -776,7 +710,7 @@ keeping <code>&quot;banana&quot;</code> — is sufficient to unblock estimation.
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;ATE: %.4f  SE: %.4f  95%% CI: [%.4f, %.4f]  True ATE: %.4f</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
 <span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>            federated_ate_2<span class="sc">$</span>ate, <span class="fu">sqrt</span>(federated_ate_2<span class="sc">$</span>variance),</span>
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>            federated_ate_2<span class="sc">$</span>ci_lower, federated_ate_2<span class="sc">$</span>ci_upper, true_ATE))</span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; ATE: -0.9875  SE: 0.0914  95% CI: [-1.1666, -0.8083]  True ATE: -1.1000</span></span></code></pre></div>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; ATE: -0.7341  SE: 0.1313  95% CI: [-0.9913, -0.4768]  True ATE: -0.6600</span></span></code></pre></div>
 <p>The standard error is larger than in Example 1: extreme treatment
 imbalance reduces the effective sample size for both arms. The privacy
 control level (<code>&quot;banana&quot;</code>) is unchanged throughout — only the
@@ -797,42 +731,38 @@ distributional shift.</p>
 <h3>Data</h3>
 <div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>n_list          <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>, <span class="dv">120</span>, <span class="dv">120</span>, <span class="dv">120</span>, <span class="dv">120</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>p_treatment_het <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>, <span class="fl">0.35</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>n_list          <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>, <span class="dv">120</span>, <span class="dv">120</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>p_treatment_het <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>)</span>
 <span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a></span>
 <span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>mu_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
 <span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>( <span class="fl">1.0</span>, d <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">rep</span>(<span class="sc">-</span><span class="fl">1.0</span>, d <span class="sc">/</span> <span class="dv">2</span>)),</span>
 <span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>(<span class="sc">-</span><span class="fl">1.0</span>, d <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">rep</span>( <span class="fl">1.0</span>, d <span class="sc">/</span> <span class="dv">2</span>)),</span>
-<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="dv">0</span>, d),</span>
-<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>( <span class="fl">0.5</span>, d <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">rep</span>(<span class="sc">-</span><span class="fl">1.0</span>, d <span class="sc">/</span> <span class="dv">2</span>)),</span>
-<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>( <span class="fl">1.2</span>, d <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">rep</span>( <span class="fl">0.8</span>, d <span class="sc">/</span> <span class="dv">2</span>))</span>
-<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>)</span>
-<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a></span>
-<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>Sigma_1    <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> I_d <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> J</span>
-<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a>Sigma_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb18-16"><a href="#cb18-16" tabindex="-1"></a>  Sigma_1,</span>
-<span id="cb18-17"><a href="#cb18-17" tabindex="-1"></a>  <span class="dv">20</span> <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> I_d <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> J,</span>
-<span id="cb18-18"><a href="#cb18-18" tabindex="-1"></a>  <span class="fl">0.02</span> <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.7</span>  <span class="sc">*</span> I_d,</span>
-<span id="cb18-19"><a href="#cb18-19" tabindex="-1"></a>  <span class="fl">1.0</span>  <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.5</span>  <span class="sc">*</span> I_d <span class="sc">-</span> <span class="fl">0.15</span> <span class="sc">*</span> J,</span>
-<span id="cb18-20"><a href="#cb18-20" tabindex="-1"></a>  <span class="fl">1.5</span>  <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.5</span>  <span class="sc">*</span> I_d <span class="sc">-</span> <span class="fl">0.15</span> <span class="sc">*</span> J</span>
-<span id="cb18-21"><a href="#cb18-21" tabindex="-1"></a>)</span>
-<span id="cb18-22"><a href="#cb18-22" tabindex="-1"></a></span>
-<span id="cb18-23"><a href="#cb18-23" tabindex="-1"></a>tau_k_vec    <span class="ot">&lt;-</span> <span class="fu">sapply</span>(mu_list, <span class="cf">function</span>(mu_k) (alpha_1 <span class="sc">-</span> alpha_0) <span class="sc">+</span> <span class="fu">sum</span>(mu_k <span class="sc">*</span> (beta_1 <span class="sc">-</span> beta_0)))</span>
-<span id="cb18-24"><a href="#cb18-24" tabindex="-1"></a>true_ATE_het <span class="ot">&lt;-</span> <span class="fu">sum</span>(n_list <span class="sc">*</span> tau_k_vec) <span class="sc">/</span> <span class="fu">sum</span>(n_list)</span>
-<span id="cb18-25"><a href="#cb18-25" tabindex="-1"></a></span>
-<span id="cb18-26"><a href="#cb18-26" tabindex="-1"></a>data_list_het <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">&quot;list&quot;</span>, K)</span>
-<span id="cb18-27"><a href="#cb18-27" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb18-28"><a href="#cb18-28" tabindex="-1"></a>  n_k   <span class="ot">&lt;-</span> n_list[k]</span>
-<span id="cb18-29"><a href="#cb18-29" tabindex="-1"></a>  X_k   <span class="ot">&lt;-</span> <span class="fu">mvrnorm</span>(<span class="at">n =</span> n_k, <span class="at">mu =</span> mu_list[[k]], <span class="at">Sigma =</span> Sigma_list[[k]])</span>
-<span id="cb18-30"><a href="#cb18-30" tabindex="-1"></a>  W_k   <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="at">n =</span> n_k, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> p_treatment_het[k])</span>
-<span id="cb18-31"><a href="#cb18-31" tabindex="-1"></a>  Y_0   <span class="ot">&lt;-</span> alpha_0 <span class="sc">+</span> X_k <span class="sc">%*%</span> beta_0 <span class="sc">+</span> <span class="fu">rnorm</span>(n_k, <span class="at">sd =</span> sigma_noise)</span>
-<span id="cb18-32"><a href="#cb18-32" tabindex="-1"></a>  Y_1   <span class="ot">&lt;-</span> alpha_1 <span class="sc">+</span> X_k <span class="sc">%*%</span> beta_1 <span class="sc">+</span> <span class="fu">rnorm</span>(n_k, <span class="at">sd =</span> sigma_noise)</span>
-<span id="cb18-33"><a href="#cb18-33" tabindex="-1"></a>  Y_obs <span class="ot">&lt;-</span> W_k <span class="sc">*</span> Y_1 <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> W_k) <span class="sc">*</span> Y_0</span>
-<span id="cb18-34"><a href="#cb18-34" tabindex="-1"></a>  df    <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">W =</span> W_k, <span class="at">Y =</span> <span class="fu">as.vector</span>(Y_obs), X_k)</span>
-<span id="cb18-35"><a href="#cb18-35" tabindex="-1"></a>  <span class="fu">colnames</span>(df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;W&quot;</span>, <span class="st">&quot;Y&quot;</span>, <span class="fu">paste0</span>(<span class="st">&quot;X&quot;</span>, <span class="fu">seq_len</span>(d)))</span>
-<span id="cb18-36"><a href="#cb18-36" tabindex="-1"></a>  data_list_het[[k]] <span class="ot">&lt;-</span> df</span>
-<span id="cb18-37"><a href="#cb18-37" tabindex="-1"></a>}</span>
-<span id="cb18-38"><a href="#cb18-38" tabindex="-1"></a>pooled_data_het <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, data_list_het)</span></code></pre></div>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="dv">0</span>, d)</span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>)</span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>Sigma_1    <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> I_d <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> J</span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>Sigma_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>  Sigma_1,</span>
+<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a>  <span class="dv">20</span> <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> I_d <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> J,</span>
+<span id="cb18-16"><a href="#cb18-16" tabindex="-1"></a>  <span class="fl">0.02</span> <span class="sc">*</span> Sigma_1 <span class="sc">+</span> <span class="fl">0.7</span>  <span class="sc">*</span> I_d</span>
+<span id="cb18-17"><a href="#cb18-17" tabindex="-1"></a>)</span>
+<span id="cb18-18"><a href="#cb18-18" tabindex="-1"></a></span>
+<span id="cb18-19"><a href="#cb18-19" tabindex="-1"></a>tau_k_vec    <span class="ot">&lt;-</span> <span class="fu">sapply</span>(mu_list, <span class="cf">function</span>(mu_k) (alpha_1 <span class="sc">-</span> alpha_0) <span class="sc">+</span> <span class="fu">sum</span>(mu_k <span class="sc">*</span> (beta_1 <span class="sc">-</span> beta_0)))</span>
+<span id="cb18-20"><a href="#cb18-20" tabindex="-1"></a>true_ATE_het <span class="ot">&lt;-</span> <span class="fu">sum</span>(n_list <span class="sc">*</span> tau_k_vec) <span class="sc">/</span> <span class="fu">sum</span>(n_list)</span>
+<span id="cb18-21"><a href="#cb18-21" tabindex="-1"></a></span>
+<span id="cb18-22"><a href="#cb18-22" tabindex="-1"></a>data_list_het <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">&quot;list&quot;</span>, K)</span>
+<span id="cb18-23"><a href="#cb18-23" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb18-24"><a href="#cb18-24" tabindex="-1"></a>  n_k   <span class="ot">&lt;-</span> n_list[k]</span>
+<span id="cb18-25"><a href="#cb18-25" tabindex="-1"></a>  X_k   <span class="ot">&lt;-</span> <span class="fu">mvrnorm</span>(<span class="at">n =</span> n_k, <span class="at">mu =</span> mu_list[[k]], <span class="at">Sigma =</span> Sigma_list[[k]])</span>
+<span id="cb18-26"><a href="#cb18-26" tabindex="-1"></a>  W_k   <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="at">n =</span> n_k, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> p_treatment_het[k])</span>
+<span id="cb18-27"><a href="#cb18-27" tabindex="-1"></a>  Y_0   <span class="ot">&lt;-</span> alpha_0 <span class="sc">+</span> X_k <span class="sc">%*%</span> beta_0 <span class="sc">+</span> <span class="fu">rnorm</span>(n_k, <span class="at">sd =</span> sigma_noise)</span>
+<span id="cb18-28"><a href="#cb18-28" tabindex="-1"></a>  Y_1   <span class="ot">&lt;-</span> alpha_1 <span class="sc">+</span> X_k <span class="sc">%*%</span> beta_1 <span class="sc">+</span> <span class="fu">rnorm</span>(n_k, <span class="at">sd =</span> sigma_noise)</span>
+<span id="cb18-29"><a href="#cb18-29" tabindex="-1"></a>  Y_obs <span class="ot">&lt;-</span> W_k <span class="sc">*</span> Y_1 <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> W_k) <span class="sc">*</span> Y_0</span>
+<span id="cb18-30"><a href="#cb18-30" tabindex="-1"></a>  df    <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">W =</span> W_k, <span class="at">Y =</span> <span class="fu">as.vector</span>(Y_obs), X_k)</span>
+<span id="cb18-31"><a href="#cb18-31" tabindex="-1"></a>  <span class="fu">colnames</span>(df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;W&quot;</span>, <span class="st">&quot;Y&quot;</span>, <span class="fu">paste0</span>(<span class="st">&quot;X&quot;</span>, <span class="fu">seq_len</span>(d)))</span>
+<span id="cb18-32"><a href="#cb18-32" tabindex="-1"></a>  data_list_het[[k]] <span class="ot">&lt;-</span> df</span>
+<span id="cb18-33"><a href="#cb18-33" tabindex="-1"></a>}</span>
+<span id="cb18-34"><a href="#cb18-34" tabindex="-1"></a>pooled_data_het <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, data_list_het)</span></code></pre></div>
 </div>
 <div id="servers-1" class="section level3">
 <h3>Servers</h3>
@@ -862,32 +792,20 @@ distributional shift.</p>
 <span id="cb19-24"><a href="#cb19-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
 <span id="cb19-25"><a href="#cb19-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
 <span id="cb19-26"><a href="#cb19-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-27"><a href="#cb19-27" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-28"><a href="#cb19-28" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb19-29"><a href="#cb19-29" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-30"><a href="#cb19-30" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-31"><a href="#cb19-31" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb19-32"><a href="#cb19-32" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-33"><a href="#cb19-33" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-34"><a href="#cb19-34" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb19-35"><a href="#cb19-35" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-36"><a href="#cb19-36" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-37"><a href="#cb19-37" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb19-38"><a href="#cb19-38" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-39"><a href="#cb19-39" tabindex="-1"></a></span>
-<span id="cb19-40"><a href="#cb19-40" tabindex="-1"></a>builder_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb19-41"><a href="#cb19-41" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb19-42"><a href="#cb19-42" tabindex="-1"></a>  builder_het<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb19-43"><a href="#cb19-43" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb19-44"><a href="#cb19-44" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k),</span>
-<span id="cb19-45"><a href="#cb19-45" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb19-46"><a href="#cb19-46" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb19-47"><a href="#cb19-47" tabindex="-1"></a>  )</span>
-<span id="cb19-48"><a href="#cb19-48" tabindex="-1"></a>}</span>
-<span id="cb19-49"><a href="#cb19-49" tabindex="-1"></a>conns_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder_het<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb19-50"><a href="#cb19-50" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb19-51"><a href="#cb19-51" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb19-52"><a href="#cb19-52" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_het, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb19-27"><a href="#cb19-27" tabindex="-1"></a></span>
+<span id="cb19-28"><a href="#cb19-28" tabindex="-1"></a>builder_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb19-29"><a href="#cb19-29" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb19-30"><a href="#cb19-30" tabindex="-1"></a>  builder_het<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb19-31"><a href="#cb19-31" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb19-32"><a href="#cb19-32" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k),</span>
+<span id="cb19-33"><a href="#cb19-33" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb19-34"><a href="#cb19-34" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb19-35"><a href="#cb19-35" tabindex="-1"></a>  )</span>
+<span id="cb19-36"><a href="#cb19-36" tabindex="-1"></a>}</span>
+<span id="cb19-37"><a href="#cb19-37" tabindex="-1"></a>conns_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder_het<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb19-38"><a href="#cb19-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-39"><a href="#cb19-39" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb19-40"><a href="#cb19-40" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_het, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="estimate-1" class="section level3">
 <h3>Estimate</h3>
@@ -903,7 +821,7 @@ distributional shift.</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;ATE: %.4f  SE: %.4f  95%% CI: [%.4f, %.4f]  True ATE: %.4f</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
 <span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>            federated_ate_het<span class="sc">$</span>ate, <span class="fu">sqrt</span>(federated_ate_het<span class="sc">$</span>variance),</span>
 <span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>            federated_ate_het<span class="sc">$</span>ci_lower, federated_ate_het<span class="sc">$</span>ci_upper, true_ATE_het))</span>
-<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt; ATE: -0.1953  SE: 0.1307  95% CI: [-0.4516, 0.0609]  True ATE: -0.3083</span></span></code></pre></div>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt; ATE: -0.3328  SE: 0.1081  95% CI: [-0.5447, -0.1208]  True ATE: -0.3129</span></span></code></pre></div>
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>x_bar_het      <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(<span class="fu">as.matrix</span>(pooled_data_het[, covariate_names]))</span>
 <span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>pooled_trt_het <span class="ot">&lt;-</span> pooled_data_het[pooled_data_het<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">1</span>, ]</span>
 <span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>pooled_ctl_het <span class="ot">&lt;-</span> pooled_data_het[pooled_data_het<span class="sc">$</span>W <span class="sc">==</span> <span class="dv">0</span>, ]</span>
@@ -933,9 +851,9 @@ federated GLMs on the extended design matrix, absorbing the shifts. Pass
 <h3>Data</h3>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>n_list        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>, <span class="dv">300</span>, <span class="dv">300</span>, <span class="dv">300</span>, <span class="dv">300</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>h_k           <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">30</span>, <span class="dv">2</span>)</span>
-<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>p_treatment_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>, <span class="fl">0.35</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>n_list        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>, <span class="dv">300</span>, <span class="dv">300</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>h_k           <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">30</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>p_treatment_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.65</span>, <span class="fl">0.35</span>)</span>
 <span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>sigma_0       <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
 <span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>sigma_1       <span class="ot">&lt;-</span> <span class="fl">3.0</span></span>
 <span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a></span>
@@ -984,32 +902,20 @@ federated GLMs on the extended design matrix, absorbing the shifts. Pass
 <span id="cb25-25"><a href="#cb25-25" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
 <span id="cb25-26"><a href="#cb25-26" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
 <span id="cb25-27"><a href="#cb25-27" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-31"><a href="#cb25-31" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-32"><a href="#cb25-32" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb25-33"><a href="#cb25-33" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-34"><a href="#cb25-34" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-35"><a href="#cb25-35" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb25-36"><a href="#cb25-36" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-37"><a href="#cb25-37" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-38"><a href="#cb25-38" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb25-39"><a href="#cb25-39" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-40"><a href="#cb25-40" tabindex="-1"></a></span>
-<span id="cb25-41"><a href="#cb25-41" tabindex="-1"></a>builder3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb25-42"><a href="#cb25-42" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb25-43"><a href="#cb25-43" tabindex="-1"></a>  builder3<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb25-44"><a href="#cb25-44" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb25-45"><a href="#cb25-45" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k),</span>
-<span id="cb25-46"><a href="#cb25-46" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb25-47"><a href="#cb25-47" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb25-48"><a href="#cb25-48" tabindex="-1"></a>  )</span>
-<span id="cb25-49"><a href="#cb25-49" tabindex="-1"></a>}</span>
-<span id="cb25-50"><a href="#cb25-50" tabindex="-1"></a>conns_3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder3<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb25-51"><a href="#cb25-51" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb25-52"><a href="#cb25-52" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb25-53"><a href="#cb25-53" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_3, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a></span>
+<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a>builder3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb25-31"><a href="#cb25-31" tabindex="-1"></a>  builder3<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb25-32"><a href="#cb25-32" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb25-33"><a href="#cb25-33" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k),</span>
+<span id="cb25-34"><a href="#cb25-34" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb25-35"><a href="#cb25-35" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb25-36"><a href="#cb25-36" tabindex="-1"></a>  )</span>
+<span id="cb25-37"><a href="#cb25-37" tabindex="-1"></a>}</span>
+<span id="cb25-38"><a href="#cb25-38" tabindex="-1"></a>conns_3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder3<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb25-39"><a href="#cb25-39" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-40"><a href="#cb25-40" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb25-41"><a href="#cb25-41" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_3, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="unadjusted-biased" class="section level3">
 <h3>Unadjusted — biased</h3>
@@ -1027,7 +933,7 @@ federated GLMs on the extended design matrix, absorbing the shifts. Pass
 <span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>            federated_ate_unadj<span class="sc">$</span>ate,</span>
 <span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>            federated_ate_unadj<span class="sc">$</span>ate <span class="sc">-</span> true_ATE,</span>
 <span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>            true_ATE))</span>
-<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a><span class="co">#&gt; Unadjusted ATE: -4.3609   bias: -4.4484   (true ATE: 0.0875)</span></span></code></pre></div>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a><span class="co">#&gt; Unadjusted ATE: -7.7342   bias: -7.6817   (true ATE: -0.0525)</span></span></code></pre></div>
 </div>
 <div id="adjusted-unbiased" class="section level3">
 <h3>Adjusted — unbiased</h3>
@@ -1049,7 +955,7 @@ correctly specified standard error when <span class="math inline">\(\sigma_0 \ne
 <span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>            federated_ate_adj<span class="sc">$</span>ate, federated_ate_adj<span class="sc">$</span>ate <span class="sc">-</span> true_ATE,</span>
 <span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>            <span class="fu">sqrt</span>(federated_ate_adj<span class="sc">$</span>variance),</span>
 <span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>            federated_ate_adj<span class="sc">$</span>ci_lower, federated_ate_adj<span class="sc">$</span>ci_upper, true_ATE))</span>
-<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a><span class="co">#&gt; Adjusted ATE: 0.0556  bias: -0.0319  SE: 0.1472  95% CI: [-0.2329, 0.3441]  True ATE: 0.0875</span></span></code></pre></div>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a><span class="co">#&gt; Adjusted ATE: -0.2695  bias: -0.2170  SE: 0.1482  95% CI: [-0.5600, 0.0210]  True ATE: -0.0525</span></span></code></pre></div>
 <p>The adjusted estimate recovers the true ATE and the CI covers it.</p>
 <div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.logout</span>(conns_3)</span></code></pre></div>
 </div>
