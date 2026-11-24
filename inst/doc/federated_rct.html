@@ -507,42 +507,41 @@ exactly.</p>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  srv <span class="ot">&lt;-</span> DSLite<span class="sc">::</span><span class="fu">newDSLiteServer</span>(<span class="at">tables =</span> <span class="fu">list</span>(<span class="at">study_data =</span> data_list[[k]]))</span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">config</span>(DSLite<span class="sc">::</span><span class="fu">defaultDSConfiguration</span>(<span class="at">include =</span> <span class="fu">c</span>(<span class="st">&quot;dsBase&quot;</span>, <span class="st">&quot;dsFedAte&quot;</span>)))</span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>}</span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a></span>
-<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a>builder <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a>  builder<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k),</span>
-<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a>  )</span>
-<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a>}</span>
-<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a>conns <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>}</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a>builder <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a>  builder<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server&quot;</span>, k),</span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a>  )</span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a>}</span>
+<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a>conns <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="estimate" class="section level3">
 <h3>Estimate</h3>
@@ -618,42 +617,41 @@ keeping <code>&quot;banana&quot;</code> — is sufficient to unblock estimation.
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  srv <span class="ot">&lt;-</span> DSLite<span class="sc">::</span><span class="fu">newDSLiteServer</span>(<span class="at">tables =</span> <span class="fu">list</span>(<span class="at">study_data =</span> data_list_2[[k]]))</span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">config</span>(DSLite<span class="sc">::</span><span class="fu">defaultDSConfiguration</span>(<span class="at">include =</span> <span class="fu">c</span>(<span class="st">&quot;dsBase&quot;</span>, <span class="st">&quot;dsFedAte&quot;</span>)))</span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>}</span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a></span>
-<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>builder2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>  builder2<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k),</span>
-<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>  )</span>
-<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>}</span>
-<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a>conns_2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder2<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_2, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>}</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a>builder2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a>  builder2<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server2_&quot;</span>, k),</span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>  )</span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>}</span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>conns_2 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder2<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_2, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">ds.EstimateAte</span>(</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">datasources     =</span> conns_2,</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">base_name       =</span> <span class="st">&quot;base&quot;</span>,</span>
@@ -770,42 +768,41 @@ distributional shift.</p>
 <span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
 <span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  srv <span class="ot">&lt;-</span> DSLite<span class="sc">::</span><span class="fu">newDSLiteServer</span>(<span class="at">tables =</span> <span class="fu">list</span>(<span class="at">study_data =</span> data_list_het[[k]]))</span>
-<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">config</span>(DSLite<span class="sc">::</span><span class="fu">defaultDSConfiguration</span>(<span class="at">include =</span> <span class="fu">c</span>(<span class="st">&quot;dsBase&quot;</span>, <span class="st">&quot;dsFedAte&quot;</span>)))</span>
-<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>}</span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb19-17"><a href="#cb19-17" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-18"><a href="#cb19-18" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-19"><a href="#cb19-19" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb19-20"><a href="#cb19-20" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-21"><a href="#cb19-21" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-22"><a href="#cb19-22" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb19-23"><a href="#cb19-23" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-24"><a href="#cb19-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb19-25"><a href="#cb19-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb19-26"><a href="#cb19-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb19-27"><a href="#cb19-27" tabindex="-1"></a></span>
-<span id="cb19-28"><a href="#cb19-28" tabindex="-1"></a>builder_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb19-29"><a href="#cb19-29" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb19-30"><a href="#cb19-30" tabindex="-1"></a>  builder_het<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb19-31"><a href="#cb19-31" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb19-32"><a href="#cb19-32" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k),</span>
-<span id="cb19-33"><a href="#cb19-33" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb19-34"><a href="#cb19-34" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb19-35"><a href="#cb19-35" tabindex="-1"></a>  )</span>
-<span id="cb19-36"><a href="#cb19-36" tabindex="-1"></a>}</span>
-<span id="cb19-37"><a href="#cb19-37" tabindex="-1"></a>conns_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder_het<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb19-38"><a href="#cb19-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb19-39"><a href="#cb19-39" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb19-40"><a href="#cb19-40" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_het, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>}</span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-17"><a href="#cb19-17" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-18"><a href="#cb19-18" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb19-19"><a href="#cb19-19" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-20"><a href="#cb19-20" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-21"><a href="#cb19-21" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb19-22"><a href="#cb19-22" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-23"><a href="#cb19-23" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb19-24"><a href="#cb19-24" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb19-25"><a href="#cb19-25" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb19-26"><a href="#cb19-26" tabindex="-1"></a></span>
+<span id="cb19-27"><a href="#cb19-27" tabindex="-1"></a>builder_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb19-28"><a href="#cb19-28" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb19-29"><a href="#cb19-29" tabindex="-1"></a>  builder_het<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb19-30"><a href="#cb19-30" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb19-31"><a href="#cb19-31" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server_het&quot;</span>, k),</span>
+<span id="cb19-32"><a href="#cb19-32" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb19-33"><a href="#cb19-33" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb19-34"><a href="#cb19-34" tabindex="-1"></a>  )</span>
+<span id="cb19-35"><a href="#cb19-35" tabindex="-1"></a>}</span>
+<span id="cb19-36"><a href="#cb19-36" tabindex="-1"></a>conns_het <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder_het<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb19-37"><a href="#cb19-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-38"><a href="#cb19-38" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb19-39"><a href="#cb19-39" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_het, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="estimate-1" class="section level3">
 <h3>Estimate</h3>
@@ -879,43 +876,42 @@ federated GLMs on the extended design matrix, absorbing the shifts. Pass
 <span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
 <span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>  srv <span class="ot">&lt;-</span> DSLite<span class="sc">::</span><span class="fu">newDSLiteServer</span>(<span class="at">tables =</span> <span class="fu">list</span>(<span class="at">study_data =</span> data_list_3[[k]]))</span>
-<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">config</span>(DSLite<span class="sc">::</span><span class="fu">defaultDSConfiguration</span>(<span class="at">include =</span> <span class="fu">c</span>(<span class="st">&quot;dsBase&quot;</span>, <span class="st">&quot;dsFedAte&quot;</span>)))</span>
-<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
-<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">assignMethod</span>(<span class="st">&quot;addStudyIdDS&quot;</span>, <span class="st">&quot;addStudyIdDS&quot;</span>)</span>
-<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
-<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a>}</span>
-<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb25-12"><a href="#cb25-12" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-13"><a href="#cb25-13" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-14"><a href="#cb25-14" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb25-15"><a href="#cb25-15" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-16"><a href="#cb25-16" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-17"><a href="#cb25-17" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb25-18"><a href="#cb25-18" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-19"><a href="#cb25-19" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-20"><a href="#cb25-20" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb25-21"><a href="#cb25-21" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-22"><a href="#cb25-22" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-23"><a href="#cb25-23" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
-<span id="cb25-24"><a href="#cb25-24" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-25"><a href="#cb25-25" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
-<span id="cb25-26"><a href="#cb25-26" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
-<span id="cb25-27"><a href="#cb25-27" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
-<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a></span>
-<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a>builder3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
-<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
-<span id="cb25-31"><a href="#cb25-31" tabindex="-1"></a>  builder3<span class="sc">$</span><span class="fu">append</span>(</span>
-<span id="cb25-32"><a href="#cb25-32" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
-<span id="cb25-33"><a href="#cb25-33" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k),</span>
-<span id="cb25-34"><a href="#cb25-34" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
-<span id="cb25-35"><a href="#cb25-35" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
-<span id="cb25-36"><a href="#cb25-36" tabindex="-1"></a>  )</span>
-<span id="cb25-37"><a href="#cb25-37" tabindex="-1"></a>}</span>
-<span id="cb25-38"><a href="#cb25-38" tabindex="-1"></a>conns_3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder3<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb25-39"><a href="#cb25-39" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb25-40"><a href="#cb25-40" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
-<span id="cb25-41"><a href="#cb25-41" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_3, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">aggregateMethod</span>(<span class="st">&quot;localAteDS&quot;</span>, <span class="st">&quot;localAteDS&quot;</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>  srv<span class="sc">$</span><span class="fu">assignMethod</span>(<span class="st">&quot;addStudyIdDS&quot;</span>, <span class="st">&quot;addStudyIdDS&quot;</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>  <span class="fu">assign</span>(<span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k), srv, <span class="at">envir =</span> datashield_env)</span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>}</span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-12"><a href="#cb25-12" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-13"><a href="#cb25-13" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb25-14"><a href="#cb25-14" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-15"><a href="#cb25-15" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-16"><a href="#cb25-16" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb25-17"><a href="#cb25-17" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-18"><a href="#cb25-18" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-19"><a href="#cb25-19" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb25-20"><a href="#cb25-20" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-21"><a href="#cb25-21" tabindex="-1"></a><span class="co">#&gt; Warning in appendAggregateMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-22"><a href="#cb25-22" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring aggregate method &#39;localAteDS&#39; from</span></span>
+<span id="cb25-23"><a href="#cb25-23" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-24"><a href="#cb25-24" tabindex="-1"></a><span class="co">#&gt; Warning in appendAssignMethods(pack$Package, pack$Version,</span></span>
+<span id="cb25-25"><a href="#cb25-25" tabindex="-1"></a><span class="co">#&gt; as.character(dsProperties[1, : Ignoring assign method &#39;addStudyIdDS&#39; from</span></span>
+<span id="cb25-26"><a href="#cb25-26" tabindex="-1"></a><span class="co">#&gt; package &#39;dsRctFed&#39; because it is already defined by package &#39;dsFedAte&#39;!</span></span>
+<span id="cb25-27"><a href="#cb25-27" tabindex="-1"></a></span>
+<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a>builder3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">newDSLoginBuilder</span>()</span>
+<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(K)) {</span>
+<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a>  builder3<span class="sc">$</span><span class="fu">append</span>(</span>
+<span id="cb25-31"><a href="#cb25-31" tabindex="-1"></a>    <span class="at">server =</span> <span class="fu">paste0</span>(<span class="st">&quot;study&quot;</span>, k),</span>
+<span id="cb25-32"><a href="#cb25-32" tabindex="-1"></a>    <span class="at">url    =</span> <span class="fu">paste0</span>(<span class="st">&quot;dslite.server3_&quot;</span>, k),</span>
+<span id="cb25-33"><a href="#cb25-33" tabindex="-1"></a>    <span class="at">table  =</span> <span class="st">&quot;study_data&quot;</span>,</span>
+<span id="cb25-34"><a href="#cb25-34" tabindex="-1"></a>    <span class="at">driver =</span> <span class="st">&quot;DSLiteDriver&quot;</span></span>
+<span id="cb25-35"><a href="#cb25-35" tabindex="-1"></a>  )</span>
+<span id="cb25-36"><a href="#cb25-36" tabindex="-1"></a>}</span>
+<span id="cb25-37"><a href="#cb25-37" tabindex="-1"></a>conns_3 <span class="ot">&lt;-</span> DSI<span class="sc">::</span><span class="fu">datashield.login</span>(<span class="at">logins =</span> builder3<span class="sc">$</span><span class="fu">build</span>(), <span class="at">assign =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb25-38"><a href="#cb25-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-39"><a href="#cb25-39" tabindex="-1"></a><span class="co">#&gt; Logging into the collaborating servers</span></span>
+<span id="cb25-40"><a href="#cb25-40" tabindex="-1"></a>DSI<span class="sc">::</span><span class="fu">datashield.assign.table</span>(<span class="at">conns =</span> conns_3, <span class="at">table =</span> <span class="st">&quot;study_data&quot;</span>, <span class="at">symbol =</span> <span class="st">&quot;base&quot;</span>)</span></code></pre></div>
 </div>
 <div id="unadjusted-biased" class="section level3">
 <h3>Unadjusted — biased</h3>

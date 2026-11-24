@@ -1,3 +1,10 @@
+# dsFedAteClient 0.1.2
+
+* Removed `DSLite::defaultDSConfiguration()` calls from test helpers to fix
+  `"$ operator is invalid for atomic vectors"` errors with newer DSLite on
+  r-devel (Fedora GCC, M1mac). All methods are now registered explicitly;
+  no functional change to the package.
+
 # dsFedAteClient 0.1.1
 
 * Reduced vignette runtime to fix CRAN check timeout on macOS x86_64
