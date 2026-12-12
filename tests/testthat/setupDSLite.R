@@ -13,6 +13,31 @@ if (dir.exists(server_src)) {
   }
 }
 
+# Reads a package's inst/DATASHIELD file and registers every aggregate and
+# assign method it declares on `srv`.  Called with config = NULL in
+# newDSLiteServer() to avoid defaultDSConfiguration(), which calls
+# installed.packages() in a way that breaks in R-devel (r91057+).
+.registerPackageMethods <- function(srv, pkg) {
+  f <- system.file("DATASHIELD", package = pkg)
+  if (!nzchar(f)) return(invisible(NULL))
+  lines <- readLines(f)
+  section <- NULL
+  for (line in lines) {
+    line <- trimws(gsub(",\\s*$", "", line))
+    if (grepl("^AggregateMethods", line)) { section <- "agg"; next }
+    if (grepl("^AssignMethods",    line)) { section <- "asg"; next }
+    if (grepl("^Options",          line)) { section <- NULL;  next }
+    if (is.null(section) || !nzchar(line)) next
+    parts <- strsplit(line, "=", fixed = TRUE)[[1]]
+    name  <- trimws(parts[1])
+    impl  <- if (length(parts) > 1) trimws(parts[2]) else name
+    if (!grepl("::", impl)) impl <- paste0(pkg, "::", impl)
+    if (section == "agg") srv$aggregateMethod(name, impl)
+    else                  srv$assignMethod(name, impl)
+  }
+  invisible(NULL)
+}
+
 setupDSLite <- function() {
   set.seed(42)
   n          <- 200
@@ -27,12 +52,14 @@ setupDSLite <- function() {
     rnorm(n, sd = 0.5)
 
   dslite.server <- DSLite::newDSLiteServer(
-    tables = list(study_data = study_data)
+    tables = list(study_data = study_data),
+    config = NULL
   )
   datashield_env <- new.env(parent = emptyenv())
   options(datashield.env = datashield_env)
   assign("dslite.server", dslite.server, envir = datashield_env)
 
+  .registerPackageMethods(dslite.server, "dsBase")
   dslite.server$aggregateMethod("localAteDS",                        "localAteDS")
   dslite.server$aggregateMethod("listDisclosureSettingsDS",           "listDisclosureSettingsDS")
   dslite.server$aggregateMethod("checkPermissivePrivacyControlLevel", "checkPermissivePrivacyControlLevel")
@@ -72,7 +99,7 @@ setupDSLite <- function() {
 #   h  = c(3, 0, -3)      study effects (h_2 = 0 is baseline but still present)
 #   p  = c(0.8, 0.5, 0.2) unequal treatment → H confounds W → Y
 #
-# Because beta(1) == beta(0), the true ATE is exactly c(1) - c(0) = 0.5
+# Because beta(1) == beta(0), the true ATE is exactly c(1) - c0 = 0.5
 # regardless of X.  The expected bias in the unadjusted estimator is ~2.4,
 # so the two estimators are easily distinguished in tests.
 
@@ -100,7 +127,8 @@ setupDSLiteStudyEffects <- function() {
 
   servers <- lapply(seq_along(sites), function(k) {
     srv_name <- paste0("dslite.study.server.", k)
-    srv      <- DSLite::newDSLiteServer(tables = list(study_data = sites[[k]]))
+    srv      <- DSLite::newDSLiteServer(tables = list(study_data = sites[[k]]), config = NULL)
+    .registerPackageMethods(srv, "dsBase")
     srv$aggregateMethod("localAteDS",                        "localAteDS")
     srv$aggregateMethod("listDisclosureSettingsDS",           "listDisclosureSettingsDS")
     srv$aggregateMethod("checkPermissivePrivacyControlLevel", "checkPermissivePrivacyControlLevel")
@@ -123,4 +151,3 @@ setupDSLiteStudyEffects <- function() {
                                table = "study_data")
   return(conns)
 }
-

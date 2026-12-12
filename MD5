@@ -1,6 +1,6 @@
-870bc05e19d8d8f0510229bc067ca9ed *DESCRIPTION
+1e3cd30ebe5fc6401b2dbdc6d245b832 *DESCRIPTION
 69618988d4c88d835944289d617f8ef1 *NAMESPACE
-9bf8c889e5a66961d007552472fec89f *NEWS.md
+34679fca8019c92bc95c635b86552675 *NEWS.md
 37877a5d378b098b702f9fa87f612bd4 *R/ds.EstimateAte.R
 bb1493844c174e6ba6721e0d9b6c4c4c *R/utils.R
 d056979add11e8759ea65c3508dc357e *README.md
@@ -10,7 +10,7 @@ f6cba2802cba42f54a9aa7135b441188 *inst/doc/federated_rct.Rmd
 e08c1d6ea7cc2ba5b9e3a0d7c20ade15 *inst/doc/federated_rct.html
 6181eefe503437c1eaf94396be08bd26 *man/ds.EstimateAte.Rd
 da45cdd4ef3f62a2978aa54d4c004472 *tests/testthat.R
-a5f32cf27fac6f0ccc6b61d90db8ca4b *tests/testthat/setupDSLite.R
+67d1fd1411ffcbf310985d7bda6b5e76 *tests/testthat/setupDSLite.R
 a4098e345236f260e9ffcd9f5891b3bf *tests/testthat/test-ds.EstimateAte.R
 87f43f0063e86fc7e13f26a85e48dd31 *vignettes/biblio.bib
 f6cba2802cba42f54a9aa7135b441188 *vignettes/federated_rct.Rmd

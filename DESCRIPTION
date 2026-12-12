@@ -1,6 +1,6 @@
 Package: dsFedAteClient
 Title: Federated Average Treatment Effect Estimation Across Studies
-Version: 0.1.2
+Version: 0.1.3
 Authors@R: 
   c(person(given = "Francisco",
            family = "Andrade",
@@ -30,10 +30,10 @@ Config/testthat/edition: 3
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-11-23 19:25:09 UTC; francisco
+Packaged: 2026-12-12 13:24:05 UTC; francisco
 Author: Francisco Andrade [aut, cre],
   Rémi Khellaf [aut],
   Julie Josse [aut]
 Maintainer: Francisco Andrade <francisco.de-lima-andrade@inria.fr>
 Repository: CRAN
-Date/Publication: 2026-11-24 00:00:23 UTC
+Date/Publication: 2026-12-12 16:20:02 UTC

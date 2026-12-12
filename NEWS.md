@@ -1,3 +1,13 @@
+# dsFedAteClient 0.1.3
+
+* Fixed R-devel check failure on Ripley's OpenBLAS machine (r91057): pass
+  `config = NULL` to all `DSLite::newDSLiteServer()` calls in test helpers
+  to prevent the internal `defaultDSConfiguration()` call, which crashes
+  when `packageDescription()` returns `NA` for a package. A new
+  `.registerPackageMethods()` helper reads `inst/DATASHIELD` directly and
+  registers methods with package-qualified names (e.g.
+  `"dsBase::dataFrameSubsetDS1"`). No functional change to the package.
+
 # dsFedAteClient 0.1.2
 
 * Removed `DSLite::defaultDSConfiguration()` calls from test helpers to fix
